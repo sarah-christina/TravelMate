@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TravelMate helps you discover destinations, build itineraries and manage your travel budget.">
+  <meta name="theme-color" content="#102a2a">
+  <title>TravelMate — Plan less. Explore more.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="TravelMate home">
+        <span class="brand-mark">✦</span><span>travelmate<span class="brand-dot">.</span></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#home" data-view="home"><span>⌂</span> Overview</a>
+        <a class="nav-link" href="#explore" data-view="explore"><span>⌕</span> Explore places</a>
+        <a class="nav-link" href="#my-trips" data-view="my-trips"><span>▤</span> My trips <span class="nav-count" id="tripCount">0</span></a>
+        <a class="nav-link" href="#budget" data-view="budget"><span>◉</span> Budget planner</a>
+        <a class="nav-link" href="#packing" data-view="packing"><span>✓</span> Packing list</a>
+      </nav>
+      <div class="sidebar-tip">
+        <div class="tip-icon">✈</div>
+        <strong>Your next adventure starts here.</strong>
+        <p>Save your favourite places and turn them into a trip.</p>
+        <button class="button button-light button-small" data-action="go-explore">Explore destinations</button>
+      </div>
+      <div class="sidebar-footer"><span class="status-dot"></span> Your plans are saved on this device</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="pageLabel">Overview</strong></div>
+        <div class="topbar-right">
+          <span class="today-label" id="todayLabel"></span>
+          <div class="avatar" aria-label="TravelMate user">TM</div>
+        </div>
+      </header>
+
+      <section class="view active-view" id="homeView">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">YOUR PERSONAL TRAVEL SPACE</p>
+            <h1>Make room for <em>adventure.</em></h1>
+            <p class="subheading">Discover somewhere wonderful and plan a trip worth remembering.</p>
+          </div>
+          <button class="button button-primary" data-action="go-explore">＋ Plan a new trip</button>
+        </div>
+
+        <div class="hero-banner">
+          <div class="hero-copy">
+            <span class="hero-kicker">THE WORLD IS WAITING</span>
+            <h2>Collect moments,<br>not just miles.</h2>
+            <p>Find your next favourite place and build a journey around what you love.</p>
+            <button class="button button-white" data-action="go-explore">Find destinations <span>→</span></button>
+          </div>
+          <div class="hero-note"><span>✦</span> Your next chapter<br>could start anywhere.</div>
+        </div>
+
+        <div class="section-heading">
+          <div><p class="eyebrow">AT A GLANCE</p><h2>Your travel dashboard</h2></div>
+          <span class="muted small">A little overview of your plans</span>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon lavender">▤</div><div><span class="stat-label">Planned trips</span><strong id="statTrips">0</strong><small>Saved adventures</small></div></article>
+          <article class="stat-card"><div class="stat-icon mint">⌖</div><div><span class="stat-label">Places saved</span><strong id="statPlaces">0</strong><small>On your wishlist</small></div></article>
+          <article class="stat-card"><div class="stat-icon peach">₹</div><div><span class="stat-label">Planned budget</span><strong id="statBudget">₹0</strong><small>Across all trips</small></div></article>
+        </div>
+
+        <div class="section-heading section-heading-spaced">
+          <div><p class="eyebrow">A FEW IDEAS</p><h2>Popular destinations</h2></div>
+          <a class="text-link" href="#explore" data-view="explore">Explore all places →</a>
+        </div>
+        <div class="destination-grid compact-grid" id="featuredGrid"></div>
+        <div class="section-heading section-heading-spaced">
+          <div><p class="eyebrow">YOUR JOURNEYS</p><h2>Upcoming trips</h2></div>
+          <a class="text-link" href="#my-trips" data-view="my-trips">View all →</a>
+        </div>
+        <div id="upcomingTrips" class="trip-list"></div>
+      </section>
+
+      <section class="view" id="exploreView">
+        <div class="page-intro"><p class="eyebrow">FIND YOUR SOMEWHERE</p><h1>Explore <em>destinations.</em></h1><p class="subheading">From quiet coastlines to lively city streets, your next adventure is out there.</p></div>
+        <div class="search-panel">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search destinations, countries..." aria-label="Search destinations"></label>
+          <select id="categoryFilter" aria-label="Filter by category"><option value="all">All experiences</option><option value="Beach">Beach</option><option value="Nature">Nature</option><option value="Culture">Culture</option><option value="Adventure">Adventure</option><option value="City">City</option></select>
+          <select id="budgetFilter" aria-label="Filter by budget"><option value="all">Any budget</option><option value="low">Budget friendly</option><option value="mid">Moderate</option><option value="high">Premium</option></select>
+        </div>
+        <div class="results-line"><span id="resultsCount">Showing destinations</span><span class="muted small">Select a place to add it to your trip</span></div>
+        <div class="destination-grid" id="destinationGrid"></div>
+        <div class="empty-state hidden" id="noResults"><span>⌕</span><h3>No destinations found</h3><p>Try another search or clear your filters.</p><button class="button button-outline" data-action="clear-filters">Clear filters</button></div>
+      </section>
+
+      <section class="view" id="my-tripsView">
+        <div class="page-intro page-intro-row"><div><p class="eyebrow">YOUR PERSONAL COLLECTION</p><h1>My <em>trips.</em></h1><p class="subheading">Every great journey begins with a plan.</p></div><button class="button button-primary" data-action="new-trip">＋ Create a trip</button></div>
+        <div id="allTrips" class="trip-grid"></div>
+        <div class="empty-state" id="emptyTrips"><span>✈</span><h3>Your next adventure belongs here</h3><p>You haven't saved a trip yet. Explore destinations and start planning.</p><button class="button button-primary" data-action="go-explore">Explore destinations</button></div>
+      </section>
+
+      <section class="view" id="budgetView">
+        <div class="page-intro"><p class="eyebrow">PLAN WITH CONFIDENCE</p><h1>Budget <em>planner.</em></h1><p class="subheading">Estimate your travel costs and keep your spending organized.</p></div>
+        <div class="budget-layout">
+          <div class="panel budget-form">
+            <div class="panel-heading"><div><p class="eyebrow">TRIP ESTIMATE</p><h2>Build your budget</h2></div><span class="panel-icon">₹</span></div>
+            <label class="field-label" for="budgetTripName">Trip name</label><input class="field" id="budgetTripName" placeholder="e.g. Weekend in Goa">
+            <div class="form-two">
+              <div><label class="field-label" for="budgetDays">Number of days</label><input class="field" id="budgetDays" type="number" min="1" max="90" value="3"></div>
+              <div><label class="field-label" for="budgetPeople">Travellers</label><input class="field" id="budgetPeople" type="number" min="1" max="30" value="1"></div>
+            </div>
+            <div class="budget-input-list">
+              <div><label class="field-label" for="transportCost">Transport (₹)</label><input class="field budget-cost" id="transportCost" type="number" min="0" value="2500"></div>
+              <div><label class="field-label" for="stayCost">Accommodation (₹)</label><input class="field budget-cost" id="stayCost" type="number" min="0" value="4000"></div>
+              <div><label class="field-label" for="foodCost">Food (₹)</label><input class="field budget-cost" id="foodCost" type="number" min="0" value="1800"></div>
+              <div><label class="field-label" for="activityCost">Activities (₹)</label><input class="field budget-cost" id="activityCost" type="number" min="0" value="1200"></div>
+              <div><label class="field-label" for="otherCost">Other expenses (₹)</label><input class="field budget-cost" id="otherCost" type="number" min="0" value="500"></div>
+            </div>
+            <button class="button button-primary button-full" id="calculateBudget">Calculate my budget →</button>
+          </div>
+          <div class="panel budget-result">
+            <p class="eyebrow">YOUR ESTIMATE</p><h2 id="budgetResultTitle">Your trip summary</h2>
+            <div class="total-budget"><span>Estimated total</span><strong id="budgetTotal">₹10,000</strong><small id="perPerson">₹10,000 per traveller</small></div>
+            <div class="budget-breakdown" id="budgetBreakdown"></div>
+            <button class="button button-outline button-full" id="saveBudget">Save this estimate</button>
+            <p class="tiny muted">Estimates are for planning only. Actual prices may vary.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="packingView">
+        <div class="page-intro"><p class="eyebrow">DON'T FORGET THE LITTLE THINGS</p><h1>Packing <em>checklist.</em></h1><p class="subheading">Get organized before you go. Tick items off as you pack.</p></div>
+        <div class="packing-layout">
+          <div class="panel packing-panel">
+            <div class="packing-top"><div><p class="eyebrow">YOUR CHECKLIST</p><h2>Ready, set, pack!</h2></div><button class="button button-outline button-small" id="resetPacking">Reset list</button></div>
+            <div class="progress-row"><div class="progress-track"><span id="packingProgress"></span></div><strong id="packingPercent">0%</strong></div>
+            <div id="packingGroups"></div>
+            <form class="add-item-form" id="addPackingForm"><input class="field" id="newPackingItem" placeholder="Add a custom item..." maxlength="50" aria-label="New packing item" required><button class="button button-primary">＋ Add</button></form>
+          </div>
+          <aside class="packing-note"><span>✦</span><h3>A small reminder</h3><p>Keep important documents, medication you normally use, and emergency contact details easy to find. Check local travel requirements before departure.</p></aside>
+        </div>
+      </section>
+
+      <footer class="app-footer"><span>✦ travelmate.</span><span>Made for curious minds and open roads.</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="presentation">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close dialog">×</button>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
